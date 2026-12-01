@@ -1,10 +1,7 @@
 // Day 3
-#![feature(iterator_step_by)]
 
 use std::fs::File;
 use std::io::prelude::*;
-use std::iter::StepBy;
-use std::slice::Chunks;
 
 fn main() {
     let mut f = File::open("input.txt").expect("File not found.");

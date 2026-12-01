@@ -6,10 +6,7 @@ def is_nice_1(word: str) -> bool:
 
 
 def is_nice_2(word: str) -> bool:
-    pairs = [(i, word[i], word[i + 1]) for i in range(len(word) - 1)]
-    triples = [word[i] == word[i + 1] == word[i + 2] for i in range(len(word) - 2)]
-    # Known bug: pairs include their index, so the set never shrinks.
-    double_pair = len(set(pairs)) + sum(triples) < len(pairs)
+    double_pair = any(word[i : i + 2] in word[i + 2 :] for i in range(len(word) - 1))
     repeat = any(word[i] == word[i + 2] for i in range(len(word) - 2))
     return double_pair and repeat
 

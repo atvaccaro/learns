@@ -17,7 +17,7 @@ def part1(data: str) -> int:
 
 def part2(data: str) -> int:
     location = [0, 0]
-    visited: set[tuple[int, ...]] = set()
+    visited: set[tuple[int, ...]] = {(0, 0)}
     heading = 0
     for turn, distance in directions(data):
         heading = (heading + turn) % 4
