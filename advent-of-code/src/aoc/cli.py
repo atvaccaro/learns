@@ -62,6 +62,26 @@ def ensure_input(year: int, day: int) -> Path:
 
 
 @app.command()
+def login(
+    browser: Annotated[
+        Optional[str],
+        typer.Option(help="Read the cookie from chrome, firefox, safari, edge or brave."),
+    ] = None,
+) -> None:
+    """Save your adventofcode.com session cookie."""
+    try:
+        token = (
+            client.cookie_from_browser(browser)
+            if browser
+            else typer.prompt("session cookie", hide_input=True)
+        )
+        path = client.save_session(token)
+    except client.FetchError as error:
+        fail(error)
+    typer.echo(f"saved {path}")
+
+
+@app.command()
 def fetch(year: Year = None, day: Day = None) -> None:
     """Download a puzzle input (cached; never downloads twice)."""
     ensure_input(*resolve(year, day))

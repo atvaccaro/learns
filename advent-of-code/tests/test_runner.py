@@ -45,3 +45,18 @@ def test_new_then_run(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_year_without_day_is_rejected() -> None:
     assert CliRunner().invoke(cli.app, ["run", "2020"]).exit_code == 1
+
+
+def test_login_saves_private_session_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    session_file = tmp_path / "config" / "session"
+    monkeypatch.setattr(client, "SESSION_FILE", session_file)
+    result = CliRunner().invoke(cli.app, ["login"], input="  abc123  \n")
+    assert result.exit_code == 0
+    assert session_file.read_text() == "abc123"
+    assert session_file.stat().st_mode & 0o777 == 0o600
+
+
+def test_login_rejects_unknown_browser(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(client, "SESSION_FILE", tmp_path / "session")
+    result = CliRunner().invoke(cli.app, ["login", "--browser", "netscape"])
+    assert result.exit_code == 1

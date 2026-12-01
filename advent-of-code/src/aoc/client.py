@@ -1,5 +1,6 @@
 """Download and cache puzzle inputs."""
 
+import importlib
 import os
 import urllib.error
 import urllib.request
@@ -25,6 +26,39 @@ def session_token() -> str:
             "(the 'session' cookie from adventofcode.com)."
         )
     return token
+
+
+def save_session(token: str) -> Path:
+    token = token.strip()
+    if not token:
+        raise FetchError("Empty session token.")
+    SESSION_FILE.parent.mkdir(parents=True, exist_ok=True)
+    SESSION_FILE.touch(mode=0o600)
+    SESSION_FILE.chmod(0o600)
+    SESSION_FILE.write_text(token)
+    return SESSION_FILE
+
+
+def cookie_from_browser(browser: str) -> str:
+    """Read the adventofcode.com session cookie from a local browser profile."""
+    try:
+        browser_cookie3 = importlib.import_module("browser_cookie3")
+    except ImportError as error:
+        raise FetchError(
+            "Reading browser cookies needs an extra package. Run: "
+            f"uv run --with browser-cookie3 aoc login --browser {browser}"
+        ) from error
+    loader = getattr(browser_cookie3, browser, None)
+    if loader is None:
+        raise FetchError(f"Unsupported browser {browser!r}; try chrome, firefox, safari, edge or brave.")
+    try:
+        jar = loader(domain_name="adventofcode.com")
+    except Exception as error:  # the library raises assorted errors per browser
+        raise FetchError(f"Could not read {browser} cookies: {error}") from error
+    for cookie in jar:
+        if cookie.name == "session" and cookie.value:
+            return str(cookie.value)
+    raise FetchError(f"No adventofcode.com session cookie in {browser}; log in there first.")
 
 
 def download(year: int, day: int) -> str:

@@ -4,8 +4,8 @@ Solutions for https://adventofcode.com/, laid out as `y<year>/day<NN>/`.
 
 ## Setup
 
-Requires [uv](https://docs.astral.sh/uv/). Save the `session` cookie from adventofcode.com
-to `~/.config/aoc/session`, or export `AOC_SESSION`.
+Requires [uv](https://docs.astral.sh/uv/). Run `uv run aoc login` (paste the `session` cookie from adventofcode.com,
+or `uv run --with browser-cookie3 aoc login --browser chrome` to read it from your browser). Or export `AOC_SESSION`.
 
 Puzzle inputs are gitignored: AoC asks that they not be published.
 
