@@ -1,0 +1,18 @@
+# Scoped to advent-of-code/. Install once with: uv run --directory advent-of-code pre-commit install
+files: ^advent-of-code/
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+        args: [--fix, --config, advent-of-code/pyproject.toml]
+      - id: ruff-format
+        args: [--config, advent-of-code/pyproject.toml]
+  - repo: local
+    hooks:
+      - id: mypy
+        name: mypy
+        entry: uv run --directory advent-of-code mypy
+        language: system
+        types: [python]
+        pass_filenames: false

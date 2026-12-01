@@ -8,7 +8,12 @@ dependencies = ["typer>=0.12"]
 aoc = "aoc.cli:app"
 
 [dependency-groups]
-dev = ["mypy>=1.11", "pytest>=8"]
+dev = [
+    "mypy>=1.11",
+    "pre-commit>=4.6.2",
+    "pytest>=8",
+    "ruff>=0.17.6",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -19,10 +24,20 @@ packages = ["src/aoc"]
 
 [tool.mypy]
 strict = true
-files = ["conftest.py", "src", "tests", "y2015", "y2016", "y2020"]
+files = ["conftest.py", "src", "tests", "y20*/day*/*.py"]
 mypy_path = "$MYPY_CONFIG_FILE_DIR/src:$MYPY_CONFIG_FILE_DIR"
 explicit_package_bases = true
 namespace_packages = true
 
 [tool.pytest.ini_options]
 addopts = "--import-mode=importlib"
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["y*/**/target"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["aoc"]

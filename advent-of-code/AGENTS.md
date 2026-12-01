@@ -64,13 +64,16 @@ uv run aoc run 2020 1 --part 2    # a specific day and part
 uv run aoc run --example FILE     # run against a sample file instead of input.txt
 uv run aoc fetch 2016 3           # download an input (cached, never downloaded twice)
 uv run pytest                     # tests
-uv run mypy                       # strict type checks; CI runs this and pytest
+uv run ruff check                 # lint and import sorting
+uv run ruff format                # format
+uv run mypy                       # strict type checks; CI runs all of these and pytest
 ```
 
 ## Conventions
 
-- Python 3.10+, fully typed (mypy is strict). Solutions take the raw input text as a
-  string and do no file I/O of their own.
+- Python 3.10+, fully typed (mypy is strict), formatted and linted with ruff (line length 100).
+  Pre-commit hooks run ruff and mypy; never bypass them with `--no-verify`.
+- Solutions take the raw input text as a string and do no file I/O of their own.
 - Tests use the puzzle's examples only, never real inputs. Unfinished parts use
   `NotImplementedError`, and the runner reports them as "not implemented".
 - Keep the harness simple: standard library first, no new dependencies.

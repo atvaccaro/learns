@@ -50,7 +50,9 @@ def cookie_from_browser(browser: str) -> str:
         ) from error
     loader = getattr(browser_cookie3, browser, None)
     if loader is None:
-        raise FetchError(f"Unsupported browser {browser!r}; try chrome, firefox, safari, edge or brave.")
+        raise FetchError(
+            f"Unsupported browser {browser!r}; try chrome, firefox, safari, edge or brave."
+        )
     try:
         jar = loader(domain_name="adventofcode.com")
     except Exception as error:  # the library raises assorted errors per browser

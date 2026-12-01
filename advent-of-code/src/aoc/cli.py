@@ -2,7 +2,7 @@
 
 from datetime import datetime
 from pathlib import Path
-from typing import Annotated, NoReturn, Optional
+from typing import Annotated, NoReturn
 
 import typer
 
@@ -10,13 +10,13 @@ from aoc import client, runner
 
 app = typer.Typer(no_args_is_help=True, help=__doc__)
 
-TEMPLATE = '''def part1(data: str) -> int | str:
+TEMPLATE = """def part1(data: str) -> int | str:
     raise NotImplementedError
 
 
 def part2(data: str) -> int | str:
     raise NotImplementedError
-'''
+"""
 
 TEST_TEMPLATE = '''from types import ModuleType
 
@@ -36,8 +36,8 @@ def test_part2(solution: ModuleType) -> None:
     assert solution.part2(EXAMPLE) == 0
 '''
 
-Year = Annotated[Optional[int], typer.Argument(min=2015, help="Default: today.")]
-Day = Annotated[Optional[int], typer.Argument(min=1, max=25, help="Default: today.")]
+Year = Annotated[int | None, typer.Argument(min=2015, help="Default: today.")]
+Day = Annotated[int | None, typer.Argument(min=1, max=25, help="Default: today.")]
 
 
 def fail(message: object) -> NoReturn:
@@ -69,7 +69,7 @@ def ensure_input(year: int, day: int) -> Path:
 @app.command()
 def login(
     browser: Annotated[
-        Optional[str],
+        str | None,
         typer.Option(help="Read the cookie from chrome, firefox, safari, edge or brave."),
     ] = None,
 ) -> None:
@@ -110,9 +110,9 @@ def new(year: Year = None, day: Day = None) -> None:
 def run(
     year: Year = None,
     day: Day = None,
-    part: Annotated[Optional[int], typer.Option(min=1, max=2, help="Python only.")] = None,
+    part: Annotated[int | None, typer.Option(min=1, max=2, help="Python only.")] = None,
     example: Annotated[
-        Optional[Path],
+        Path | None,
         typer.Option(exists=True, dir_okay=False, help="Use this input file. Python only."),
     ] = None,
 ) -> None:

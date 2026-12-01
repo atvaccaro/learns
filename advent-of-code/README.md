@@ -29,6 +29,14 @@ Set `AOC_USER_AGENT` to identify yourself to AoC.
 ## Checks
 
 ```sh
+uv run ruff check            # lint + import sorting
+uv run ruff format --check   # formatting (drop --check to apply)
 uv run mypy
 uv run pytest
+```
+
+Install the git hooks once per clone (ruff and mypy run on commits that touch this directory):
+
+```sh
+uv run pre-commit install
 ```
