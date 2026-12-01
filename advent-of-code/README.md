@@ -1,2 +1,34 @@
 # advent-of-code
-My solutions for http://adventofcode.com/ in Python 2.7 and Rust
+
+Solutions for https://adventofcode.com/, laid out as `y<year>/day<NN>/`.
+
+## Setup
+
+Requires [uv](https://docs.astral.sh/uv/). Save the `session` cookie from adventofcode.com
+to `~/.config/aoc/session`, or export `AOC_SESSION`.
+
+Puzzle inputs are gitignored: AoC asks that they not be published.
+
+## Usage
+
+Run from this directory. `YEAR DAY` default to today's puzzle during December.
+
+```sh
+uv run aoc new            # scaffold solution.py and test, fetch input
+uv run aoc run            # run both parts
+uv run aoc run 2020 1 --part 2
+uv run aoc run --example sample.txt
+uv run aoc fetch 2016 3
+```
+
+Python days define `part1(data)` and `part2(data)`. Rust, Go, Nim and Elixir days are run
+with their own toolchain and read `input.txt` themselves.
+
+Set `AOC_USER_AGENT` to identify yourself to AoC.
+
+## Checks
+
+```sh
+uv run mypy
+uv run pytest
+```

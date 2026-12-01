@@ -1,0 +1,27 @@
+name: Advent of Code
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - advent-of-code/**
+      - .github/workflows/advent_of_code.yml
+  pull_request:
+    paths:
+      - advent-of-code/**
+      - .github/workflows/advent_of_code.yml
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: advent-of-code
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run mypy
+      - run: uv run pytest
