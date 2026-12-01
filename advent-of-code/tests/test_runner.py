@@ -38,6 +38,9 @@ def test_new_then_run(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(client, "download", lambda year, day: "abc\n")
     cli_runner = CliRunner()
     assert cli_runner.invoke(cli.app, ["new", "2020", "3"]).exit_code == 0
+    scaffold = runner.day_dir(2020, 3)
+    assert "def part2" in (scaffold / "solution.py").read_text()
+    assert "def test_part2" in (scaffold / "test_solution.py").read_text()
     result = cli_runner.invoke(cli.app, ["run", "2020", "3"])
     assert result.exit_code == 0
     assert "part 1: not implemented" in result.output
